@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KVKVK Restaurant Game - Premium Edition</title>
+    
+    <!-- Preload critical fonts for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" as="style">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        /* Comic Sans Font for Orders and Kitchen with GitHub-safe fallbacks */
+        .comic-font {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', cursive, sans-serif;
+            text-transform: lowercase;
+        }
+        
+        /* Ensure fonts load properly on all platforms */
+        * {
+            font-display: swap;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            --neon-blue: #00f5ff;
+            --neon-pink: #ff1493;
+            --neon-green: #39ff14;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        /* Simple Background Pattern */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 50px 50px;
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.8s;
+        }
+        
+        .glass-card:hover::before {
+            left: 100%;
+        }
+        
+        /* Game Title */
+        .game-title {
+            font-family: 'Orbitron', 'Courier New', 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        /* Premium Buttons */
+        .premium-button {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 15px 35px rgba(102, 126, 234, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 30px rgba(102, 126, 234, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .premium-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Difficulty Cards */
+        .difficulty-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .difficulty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .difficulty-easy { border-left: 5px solid var(--neon-green); }
+        .difficulty-medium { border-left: 5px solid #ffd700; }
+        .difficulty-hard { border-left: 5px solid var(--neon-pink); }
+        
+        /* Restaurant Layout */
+        .restaurant-floor {
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(135deg, #f5f5dc 0%, #e6e6d4 100%);
+            background-size: 50px 50px, 50px 50px, 100% 100%;
+            border-radius: 25px;
+            border: 3px solid rgba(139, 69, 19, 0.3);
+            box-shadow: 
+                inset 0 0 50px rgba(139, 69, 19, 0.1),
+                0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Dining Tables with 3D Effect */
+        .dining-table {
+            background: 
+                radial-gradient(circle at 30% 30%, #D2691E, #8B4513);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            position: relative;
+            box-shadow: 
+                0 10px 25px rgba(139, 69, 19, 0.4),
+                inset 0 5px 15px rgba(210, 105, 30, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .dining-table:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(139, 69, 19, 0.6),
+                inset 0 5px 15px rgba(210, 105, 30, 0.5);
+        }
+        
+        .dining-table::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: 
+                radial-gradient(circle, rgba(210, 105, 30, 0.8), rgba(139, 69, 19, 0.9));
+            border-radius: 50%;
+            border: 2px solid rgba(101, 67, 33, 0.5);
+        }
+        
+        /* Customer Avatars */
+        .customer-spot {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .customer-spot:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+        }
+        
+        .customer-avatar {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            transition: all 0.3s ease;
+        }
+        
+        .customer-happy {
+            animation: customerCelebrate 1.2s ease;
+        }
+        
+        .customer-angry {
+            animation: customerFrustrated 0.8s ease;
+        }
+        
+        @keyframes customerCelebrate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.3) rotate(-10deg); }
+            50% { transform: scale(1.4) rotate(10deg); }
+            75% { transform: scale(1.2) rotate(-5deg); }
+        }
+        
+        @keyframes customerFrustrated {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-15px) rotate(-5deg); }
+            50% { transform: translateX(15px) rotate(5deg); }
+            75% { transform: translateX(-10px) rotate(-3deg); }
+        }
+        
+        /* Kitchen Stations */
+        .kitchen-station {
+            background: 
+                linear-gradient(135deg, #C0C0C0, #A9A9A9);
+            border-radius: 15px;
+            border: 3px solid rgba(105, 105, 105, 0.5);
+            box-shadow: 
+                inset 0 5px 15px rgba(0, 0, 0, 0.2),
+                0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+        
+        .kitchen-station:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                inset 0 5px 15px rgba(0, 0, 0, 0.3),
+                0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .kitchen-word {
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #1a202c;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 8px;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Bradley Hand', 'Marker Felt', cursive, sans-serif;
+            text-transform: lowercase;
+        }
+        
+        .kitchen-word:hover {
+            background: rgba(255, 215, 0, 0.9);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Service Counter */
+        .service-counter {
+            background: 
+                linear-gradient(135deg, #8B4513, #A0522D);
+            border-radius: 20px 20px 0 0;
+            border: 4px solid rgba(101, 67, 33, 0.5);
+            box-shadow: 
+                0 -10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 5px 15px rgba(210, 105, 30, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+
+        
+
+        
+        /* Selected Customer Panel */
+        .customer-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 3px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 
+                0 25px 50px rgba(59, 130, 246, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            animation: panelSlideIn 0.5s ease-out;
+        }
+        
+        @keyframes panelSlideIn {
+            from { 
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Patience Bar */
+        .patience-bar {
+            background: linear-gradient(90deg, var(--neon-green), #ffd700, var(--neon-pink));
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 0 20px rgba(57, 255, 20, 0.5),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Floating Tips */
+        .floating-tip {
+            font-family: 'Orbitron', 'Courier New', 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-weight: 900;
+            animation: floatUpGlow 2.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @keyframes floatUpGlow {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 1;
+                filter: blur(0px);
+            }
+            20% {
+                transform: translateY(-30px) scale(1.3);
+                opacity: 1;
+                filter: blur(0px);
+            }
+            100% {
+                transform: translateY(-150px) scale(0.8);
+                opacity: 0;
+                filter: blur(5px);
+            }
+        }
+        
+        /* Game Stats */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Mobile and Tablet Responsive */
+        @media (max-width: 1024px) {
+            .game-title {
+                font-size: 3rem !important;
+            }
+            
+            .customer-panel {
+                width: 75% !important;
+                max-width: 300px !important;
+                position: fixed !important;
+                top: 1rem !important;
+                right: 1rem !important;
+                bottom: auto !important;
+                left: auto !important;
+                transform: none !important;
+                z-index: 100 !important;
+                max-height: 35vh !important;
+                overflow-y: auto !important;
+            }
+            
+            .kitchen-word {
+                font-size: 1.1rem !important;
+                padding: 14px 18px !important;
+                min-height: 60px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+            
+            .customer-spot, .kitchen-word, .premium-button, .difficulty-card {
+                cursor: pointer !important;
+                -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3) !important;
+                user-select: none !important;
+                touch-action: manipulation !important;
+            }
+            
+            /* Improve button responsiveness on mobile */
+            .premium-button {
+                min-height: 60px !important;
+                font-size: 1.2rem !important;
+                padding: 1rem 2rem !important;
+            }
+            
+            .difficulty-card {
+                min-height: 200px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2.5rem !important;
+            }
+            
+            .restaurant-floor {
+                padding: 1rem !important;
+                min-height: 500px !important;
+            }
+            
+            .dining-table {
+                width: 70px !important;
+                height: 70px !important;
+            }
+            
+            .dining-table::after {
+                width: 55px !important;
+                height: 55px !important;
+            }
+            
+            .customer-avatar {
+                font-size: 2.5rem !important;
+            }
+            
+            .kitchen-station {
+                padding: 0.75rem !important;
+                min-height: 120px !important;
+            }
+            
+            .kitchen-word {
+                font-size: 1rem !important;
+                padding: 12px 16px !important;
+                min-height: 55px !important;
+                touch-action: manipulation !important;
+            }
+            
+            .customer-panel {
+                width: 85% !important;
+                max-width: 280px !important;
+                max-height: 30vh !important;
+                overflow-y: auto !important;
+                top: 0.5rem !important;
+                right: 0.5rem !important;
+                padding: 0.75rem !important;
+            }
+            
+            .stat-card {
+                padding: 0.75rem !important;
+            }
+            
+            .premium-button {
+                padding: 1.2rem 1.5rem !important;
+                font-size: 1.1rem !important;
+                touch-action: manipulation !important;
+            }
+            
+            .customer-spot {
+                padding: 10px !important;
+                border-radius: 15px !important;
+                transition: all 0.2s ease !important;
+            }
+            
+            .customer-spot:active {
+                transform: scale(0.95) !important;
+                background: rgba(59, 130, 246, 0.2) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .restaurant-floor .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1.5rem !important;
+            }
+            
+            .kitchen-station .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+            
+            .dining-area, .kitchen-area {
+                height: auto !important;
+                padding: 1rem !important;
+            }
+            
+            .dining-table {
+                width: 60px !important;
+                height: 60px !important;
+            }
+            
+            .dining-table::after {
+                width: 45px !important;
+                height: 45px !important;
+            }
+            
+            .customer-avatar {
+                font-size: 2rem !important;
+            }
+            
+            .kitchen-word {
+                font-size: 0.9rem !important;
+                padding: 10px 12px !important;
+                min-height: 50px !important;
+            }
+            
+            .game-title {
+                font-size: 2rem !important;
+            }
+        }
+        
+        /* Touch device optimizations */
+        .touch-device .customer-spot:hover {
+            transform: none !important;
+        }
+        
+        .touch-device .kitchen-word:hover {
+            transform: none !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        .touch-device .customer-spot:active,
+        .touch-device .kitchen-word:active {
+            transform: scale(0.95) !important;
+        }
+        
+        /* Loading Animation */
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Shake Animation for Wrong Answers */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        
+        /* Clear Text Effects */
+        .neon-text {
+            color: #00f5ff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="min-h-screen flex items-center justify-center p-4 relative z-10">
+        <div class="glass-card p-12 max-w-2xl w-full text-center">
+            <div class="text-9xl mb-8 animate-bounce">🍽️</div>
+            <h1 class="game-title text-6xl md:text-7xl mb-6">RESTORAN KVKVK</h1>
+            <div class="neon-text text-xl md:text-2xl mb-8 font-semibold">
+                ✨ PREMIUM CULINARY EXPERIENCE ✨
+            </div>
+            <p class="text-white text-lg md:text-xl mb-10 font-medium opacity-90">
+                Jadi chef terbaik dan servis pelanggan dengan perkataan KVKVK yang menakjubkan!
+            </p>
+            
+            <div class="mb-10">
+                <label class="block text-left text-white font-bold mb-4 text-xl">👨‍🍳 Nama Chef Legendary:</label>
+                <input type="text" id="playerName" class="w-full px-8 py-5 glass-card border-2 border-white/30 rounded-2xl focus:border-white/60 focus:outline-none text-xl text-white placeholder-white/70 font-semibold backdrop-blur-lg" placeholder="Masukkan nama chef anda">
+            </div>
+            
+            <button onclick="showDifficultySelection()" class="premium-button w-full text-white font-bold py-6 px-10 text-2xl relative overflow-hidden" style="touch-action: manipulation; -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3); cursor: pointer;">
+                🚀 BUKA RESTORAN PREMIUM! 🚀
+            </button>
+            
+            <div class="mt-6 flex justify-center">
+                <button id="musicToggle" onclick="toggleMusic()" class="premium-button px-6 py-3 text-lg font-bold text-white bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/30" style="touch-action: manipulation; -webkit-tap-highlight-color: rgba(59, 130, 246, 0.3); cursor: pointer;">
+                    🎵 Muzik: ON
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection -->
+    <div id="difficultyScreen" class="min-h-screen flex items-center justify-center p-4 hidden relative z-10">
+        <div class="glass-card p-12 max-w-4xl w-full text-center">
+            <div class="text-9xl mb-8">⭐</div>
+            <h2 class="game-title text-5xl md:text-6xl mb-12">PILIH TAHAP RESTORAN</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div class="difficulty-card difficulty-easy p-8 cursor-pointer" onclick="startGame('senang')" style="touch-action: manipulation; -webkit-tap-highlight-color: rgba(34, 197, 94, 0.3);">
+                    <div class="text-6xl mb-4">🟢</div>
+                    <div class="text-2xl font-black text-white mb-3">RESTORAN SANTAI</div>
+                    <div class="text-lg text-white/90 mb-4">Pelanggan sabar & ramah</div>
+                    <div class="text-sm text-white/80">⏱️ 15 saat • 💰 10 mata • 😊 Mudah</div>
+                </div>
+                
+                <div class="difficulty-card difficulty-medium p-8 cursor-pointer" onclick="startGame('sederhana')" style="touch-action: manipulation; -webkit-tap-highlight-color: rgba(255, 215, 0, 0.3);">
+                    <div class="text-6xl mb-4">🟡</div>
+                    <div class="text-2xl font-black text-white mb-3">RESTORAN SIBUK</div>
+                    <div class="text-lg text-white/90 mb-4">Pelanggan biasa</div>
+                    <div class="text-sm text-white/80">⏱️ 10 saat • 💰 15 mata • 😐 Sederhana</div>
+                </div>
+                
+                <div class="difficulty-card difficulty-hard p-8 cursor-pointer" onclick="startGame('susah')" style="touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 68, 68, 0.3);">
+                    <div class="text-6xl mb-4">🔴</div>
+                    <div class="text-2xl font-black text-white mb-3">RESTORAN PREMIUM</div>
+                    <div class="text-lg text-white/90 mb-4">Pelanggan terburu-buru</div>
+                    <div class="text-sm text-white/80">⏱️ 7 saat • 💰 20 mata • 😤 Susah</div>
+                </div>
+            </div>
+            
+            <button onclick="showWelcomeScreen()" class="premium-button px-8 py-4 text-lg font-bold text-white bg-white/20 border border-white/30 hover:bg-white/30">
+                ← Kembali ke Menu Utama
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="min-h-screen p-4 hidden relative z-10">
+        <!-- Restaurant Header -->
+        <div class="glass-card p-6 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="text-5xl animate-pulse">👨‍🍳</div>
+                    <div>
+                        <div class="font-black text-white text-xl md:text-2xl neon-text" id="gamePlayerName">Chef</div>
+                        <div class="text-white/80 font-semibold text-lg">Restoran: <span id="gameDifficulty" class="neon-text">Santai</span></div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="stat-card text-center px-4 py-3 rounded-xl">
+                        <div class="text-2xl md:text-3xl font-black text-white neon-text" id="gameScore">0</div>
+                        <div class="text-sm text-white/80 font-semibold">💰 Wang</div>
+                    </div>
+                    
+                    <div class="stat-card text-center px-4 py-3 rounded-xl">
+                        <div class="text-2xl md:text-3xl font-black text-white neon-text" id="gameLevel">1</div>
+                        <div class="text-sm text-white/80 font-semibold">🏆 Tahap</div>
+                    </div>
+                    
+                    <div class="stat-card text-center px-4 py-3 rounded-xl">
+                        <div class="text-2xl md:text-3xl font-black text-white neon-text" id="customersServed">0</div>
+                        <div class="text-sm text-white/80 font-semibold">👥 Servis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restaurant Floor Layout -->
+        <div class="restaurant-floor p-8 min-h-[600px] relative">
+            <!-- Dining Area (Top) -->
+            <div class="dining-area mb-8 bg-gradient-to-b from-amber-50 to-amber-100 border-4 border-amber-800 rounded-2xl p-6 shadow-2xl">
+                <h3 class="text-xl md:text-2xl font-black text-amber-800 mb-6 text-center neon-text">🍽️ KAWASAN MAKAN PREMIUM</h3>
+                
+                <!-- Tables with Customers -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center">
+                    <!-- Table 1 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="dining-table mb-4"></div>
+                        <div id="customer1" class="customer-spot text-3xl cursor-pointer" onclick="selectCustomer(1)">
+                            <div class="customer-avatar">👤</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Table 2 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="dining-table mb-4"></div>
+                        <div id="customer2" class="customer-spot text-3xl cursor-pointer" onclick="selectCustomer(2)">
+                            <div class="customer-avatar">👤</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Table 3 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="dining-table mb-4"></div>
+                        <div id="customer3" class="customer-spot text-3xl cursor-pointer" onclick="selectCustomer(3)">
+                            <div class="customer-avatar">👤</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Table 4 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="dining-table mb-4"></div>
+                        <div id="customer4" class="customer-spot text-3xl cursor-pointer" onclick="selectCustomer(4)">
+                            <div class="customer-avatar">👤</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Counter (Middle) -->
+            <div class="flex justify-center mb-8">
+                <div class="service-counter p-6 w-full max-w-md">
+                    <div class="text-center">
+                        <div class="text-white font-black text-lg md:text-xl neon-text">🍽️ KAUNTER SERVIS PREMIUM</div>
+                        <div class="text-white/80 text-sm md:text-base">Klik pelanggan, kemudian pilih makanan</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kitchen Area (Bottom) -->
+            <div class="kitchen-area bg-gradient-to-b from-gray-100 to-gray-200 border-4 border-gray-600 rounded-2xl p-6 shadow-2xl">
+                <h3 class="text-xl md:text-2xl font-black text-gray-800 mb-6 text-center neon-text">👨‍🍳 DAPUR PREMIUM</h3>
+                
+                <!-- Kitchen Stations -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="kitchen-station flex flex-col items-center justify-center">
+                        <div class="text-4xl md:text-5xl mb-3">🔥</div>
+                        <div id="kitchenItem1" class="kitchen-word cursor-pointer" onclick="serveFood(1)">badan</div>
+                    </div>
+                    
+                    <div class="kitchen-station flex flex-col items-center justify-center">
+                        <div class="text-4xl md:text-5xl mb-3">🍳</div>
+                        <div id="kitchenItem2" class="kitchen-word cursor-pointer" onclick="serveFood(2)">cawan</div>
+                    </div>
+                    
+                    <div class="kitchen-station flex flex-col items-center justify-center">
+                        <div class="text-4xl md:text-5xl mb-3">🥘</div>
+                        <div id="kitchenItem3" class="kitchen-word cursor-pointer" onclick="serveFood(3)">dahan</div>
+                    </div>
+                    
+                    <div class="kitchen-station flex flex-col items-center justify-center">
+                        <div class="text-4xl md:text-5xl mb-3">🍲</div>
+                        <div id="kitchenItem4" class="kitchen-word cursor-pointer" onclick="serveFood(4)">garam</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Selected Customer Info Panel -->
+            <div id="selectedCustomerPanel" class="customer-panel absolute top-6 right-6 w-64 p-6 hidden">
+                <div class="text-center">
+                    <div class="text-4xl mb-3" id="selectedCustomerEmoji">👤</div>
+                    <div class="font-black text-xl mb-2 neon-text" id="selectedCustomerName">Pilih Pelanggan</div>
+                    <div class="text-sm text-gray-600 mb-4" id="selectedCustomerMood">Klik meja untuk pilih pelanggan</div>
+                    
+                    <!-- Order Display -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-3 border-blue-300 rounded-2xl p-4 mb-4 shadow-lg">
+                        <div class="text-sm font-black text-blue-600 mb-2">🎯 ORDER PREMIUM:</div>
+                        <div class="text-3xl font-black text-blue-800 comic-font" id="selectedCustomerOrder">-</div>
+                    </div>
+                    
+                    <!-- Patience Bar -->
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm font-black text-gray-600 mb-2">
+                            <span>⏱️ Kesabaran:</span>
+                            <span id="selectedPatienceText" class="neon-text">100%</span>
+                        </div>
+                        <div class="bg-gray-200 rounded-full h-3 shadow-inner">
+                            <div id="selectedPatienceBar" class="patience-bar h-3 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="floatingTips" class="fixed inset-0 pointer-events-none z-50"></div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="min-h-screen flex items-center justify-center p-4 hidden relative z-10">
+        <div class="glass-card p-12 max-w-2xl w-full text-center">
+            <div class="text-9xl mb-8" id="gameOverEmoji">🏆</div>
+            <h2 class="game-title text-5xl md:text-6xl mb-10">RESTORAN TUTUP!</h2>
+            
+            <div class="glass-card p-10 mb-10 border-3 border-white/30 rounded-3xl">
+                <div class="text-3xl font-black text-white mb-4 neon-text" id="finalPlayerName">Chef</div>
+                <div class="text-6xl font-black neon-text mb-6" id="finalScore" style="color: var(--neon-green);">RM 0</div>
+                <div class="text-xl text-white/90 font-bold mb-3" id="finalLevel">Tahap 1 Selesai</div>
+                <div class="text-xl text-white/90 font-bold mb-3" id="finalCustomers">0 Pelanggan Dilayan</div>
+                <div class="text-xl text-white/90 font-bold" id="finalAccuracy">Ketepatan: 0%</div>
+            </div>
+            
+            <div class="space-y-6">
+                <button onclick="restartGame()" class="premium-button w-full text-white font-bold py-5 px-8 text-xl relative overflow-hidden">
+                    🔄 BUKA SEMULA RESTORAN
+                </button>
+                
+                <button onclick="showDifficultySelection()" class="premium-button w-full text-white font-bold py-5 px-8 text-xl relative overflow-hidden" style="background: var(--secondary-gradient);">
+                    🏪 TUKAR TAHAP RESTORAN
+                </button>
+                
+                <button onclick="showWelcomeScreen()" class="premium-button w-full text-white font-bold py-5 px-8 text-xl bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/30">
+                    🏠 MENU UTAMA
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple background - no particles needed
+        function createParticles() {
+            // Background pattern is now handled by CSS only
+        }
+
+        // Background Music System
+        let backgroundMusic = null;
+        let isMusicPlaying = false;
+        let audioContext = null;
+        let musicOscillators = [];
+        let audioInitialized = false;
+
+        function initializeMusic() {
+            // Create audio context - mobile compatible
+            if (audioInitialized) return;
+            
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                audioInitialized = true;
+                
+                // Create SUPER HAPPY "Today is a New Day" style piano music
+                function createHappyPianoMelody() {
+                    // Clear any existing oscillators
+                    musicOscillators.forEach(osc => {
+                        try { osc.stop(); } catch(e) {}
+                    });
+                    musicOscillators = [];
+                    
+                    const gainNode = audioContext.createGain();
+                    gainNode.connect(audioContext.destination);
+                    
+                    // Multiple layers for super happy sound
+                    const oscillator1 = audioContext.createOscillator(); // Main bright melody
+                    const oscillator2 = audioContext.createOscillator(); // Harmony
+                    const oscillator3 = audioContext.createOscillator(); // Bass
+                    const oscillator4 = audioContext.createOscillator(); // High sparkles
+                    const oscillator5 = audioContext.createOscillator(); // Extra joy layer
+                    const oscillator6 = audioContext.createOscillator(); // Rhythm chords
+                    
+                    oscillator1.type = 'sine';     // Bright main melody
+                    oscillator2.type = 'sine';     // Warm harmony
+                    oscillator3.type = 'sine';     // Rich bass
+                    oscillator4.type = 'triangle'; // Sparkly highs
+                    oscillator5.type = 'square';   // Joy layer (soft)
+                    oscillator6.type = 'sine';     // Chord rhythm
+                    
+                    // Extended happy note range
+                    const notes = {
+                        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+                        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+                        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+                        C6: 1046.50, D6: 1174.66, E6: 1318.51, F6: 1396.91, G6: 1567.98, A6: 1760.00
+                    };
+                    
+                    // SUPER HAPPY melody - like "Today is a New Day" but more joyful
+                    const superHappyMelody = [
+                        'C5', 'E5', 'G5', 'C6', 'E6', 'G5', 'A5', 'C6',
+                        'B5', 'G5', 'E5', 'F5', 'A5', 'G5', 'F5', 'E5',
+                        'G5', 'B5', 'D6', 'C6', 'B5', 'A5', 'G5', 'F5',
+                        'E5', 'G5', 'C6', 'E6', 'D6', 'C6', 'B5', 'C6',
+                        'A5', 'F5', 'D5', 'F5', 'A5', 'C6', 'B5', 'A5',
+                        'G5', 'E5', 'C5', 'E5', 'G5', 'B5', 'C6', 'G5'
+                    ];
+                    
+                    // Rich harmony with more movement
+                    const richHarmony = [
+                        'E4', 'G4', 'B4', 'E5', 'G5', 'E4', 'F4', 'A4',
+                        'D4', 'G4', 'B4', 'D5', 'F5', 'D4', 'C4', 'E4',
+                        'G4', 'B4', 'D5', 'G5', 'F5', 'D4', 'E4', 'C4',
+                        'C4', 'E4', 'G4', 'C5', 'B4', 'G4', 'F4', 'E4',
+                        'F4', 'A4', 'C5', 'F5', 'E5', 'C4', 'D4', 'F4',
+                        'E4', 'G4', 'B4', 'E5', 'D5', 'B4', 'C5', 'E4'
+                    ];
+                    
+                    // Bouncy bass line
+                    const bouncyBass = [
+                        'C3', 'C4', 'G3', 'C4', 'E3', 'E4', 'G3', 'E4',
+                        'F3', 'F4', 'C3', 'C4', 'G3', 'G4', 'C3', 'C4',
+                        'A3', 'A4', 'F3', 'F4', 'G3', 'G4', 'E3', 'E4',
+                        'C3', 'C4', 'E3', 'E4', 'G3', 'G4', 'C3', 'C4',
+                        'F3', 'F4', 'D3', 'D4', 'G3', 'G4', 'F3', 'F4',
+                        'E3', 'E4', 'C3', 'C4', 'G3', 'G4', 'C3', 'C4'
+                    ];
+                    
+                    // Super sparkly high notes
+                    const superSparkles = [
+                        'C6', 'E6', 'G6', 'C6', 'E6', 'G6', 'A6', 'G6',
+                        'F6', 'E6', 'D6', 'C6', 'B5', 'A5', 'G5', 'F5',
+                        'G6', 'F6', 'E6', 'D6', 'C6', 'B5', 'A5', 'G5',
+                        'C6', 'E6', 'G6', 'C6', 'B5', 'A5', 'G5', 'C6',
+                        'A6', 'F6', 'D6', 'F6', 'A6', 'G6', 'F6', 'E6',
+                        'G6', 'E6', 'C6', 'E6', 'G6', 'F6', 'E6', 'C6'
+                    ];
+                    
+                    // Joy layer - adds extra happiness
+                    const joyLayer = [
+                        'G4', '', 'C5', '', 'E5', '', 'G5', '',
+                        'F4', '', 'A4', '', 'C5', '', 'F5', '',
+                        'E4', '', 'G4', '', 'B4', '', 'E5', '',
+                        'C4', '', 'E4', '', 'G4', '', 'C5', '',
+                        'A4', '', 'C5', '', 'F5', '', 'A5', '',
+                        'G4', '', 'B4', '', 'E5', '', 'G5', ''
+                    ];
+                    
+                    // Rhythm chords for extra fullness
+                    const rhythmChords = [
+                        'C4', 'C4', 'E4', 'E4', 'G4', 'G4', 'C5', 'C5',
+                        'F4', 'F4', 'A4', 'A4', 'C5', 'C5', 'F5', 'F5',
+                        'G4', 'G4', 'B4', 'B4', 'D5', 'D5', 'G5', 'G5',
+                        'C4', 'C4', 'E4', 'E4', 'G4', 'G4', 'C5', 'C5',
+                        'A4', 'A4', 'C5', 'C5', 'F5', 'F5', 'A5', 'A5',
+                        'G4', 'G4', 'B4', 'B4', 'E5', 'E5', 'G5', 'G5'
+                    ];
+                    
+                    let noteIndex = 0;
+                    let isPlaying = false;
+                    
+                    function playJoyfulPianoLoop() {
+                        if (!isMusicPlaying || isPlaying) return;
+                        isPlaying = true;
+                        
+                        function playNextNote() {
+                            if (!isMusicPlaying) {
+                                isPlaying = false;
+                                return;
+                            }
+                            
+                            const currentTime = audioContext.currentTime;
+                            
+                            // Main bright melody
+                            const melodyFreq = notes[superHappyMelody[noteIndex % superHappyMelody.length]];
+                            oscillator1.frequency.setValueAtTime(melodyFreq, currentTime);
+                            
+                            // Rich harmony
+                            const harmonyFreq = notes[richHarmony[noteIndex % richHarmony.length]];
+                            oscillator2.frequency.setValueAtTime(harmonyFreq, currentTime);
+                            
+                            // Bouncy bass
+                            const bassFreq = notes[bouncyBass[noteIndex % bouncyBass.length]];
+                            oscillator3.frequency.setValueAtTime(bassFreq, currentTime);
+                            
+                            // Super sparkles
+                            const sparkleFreq = notes[superSparkles[noteIndex % superSparkles.length]];
+                            oscillator4.frequency.setValueAtTime(sparkleFreq, currentTime);
+                            
+                            // Joy layer - only when not empty
+                            const joyNote = joyLayer[noteIndex % joyLayer.length];
+                            if (joyNote) {
+                                const joyFreq = notes[joyNote];
+                                oscillator5.frequency.setValueAtTime(joyFreq, currentTime);
+                            }
+                            
+                            // Rhythm chords
+                            const chordFreq = notes[rhythmChords[noteIndex % rhythmChords.length]];
+                            oscillator6.frequency.setValueAtTime(chordFreq, currentTime);
+                            
+                            noteIndex++;
+                            
+                            // Faster, more energetic tempo - 400ms per note for extra happiness
+                            setTimeout(playNextNote, 400);
+                        }
+                        
+                        playNextNote();
+                    }
+                    
+                    // Create individual gain nodes for better mixing
+                    const melodyGain = audioContext.createGain();
+                    const harmonyGain = audioContext.createGain();
+                    const bassGain = audioContext.createGain();
+                    const sparkleGain = audioContext.createGain();
+                    const joyGain = audioContext.createGain();
+                    const chordGain = audioContext.createGain();
+                    
+                    // Connect oscillators to their gain nodes
+                    oscillator1.connect(melodyGain);
+                    oscillator2.connect(harmonyGain);
+                    oscillator3.connect(bassGain);
+                    oscillator4.connect(sparkleGain);
+                    oscillator5.connect(joyGain);
+                    oscillator6.connect(chordGain);
+                    
+                    // Connect all gain nodes to main output
+                    melodyGain.connect(gainNode);
+                    harmonyGain.connect(gainNode);
+                    bassGain.connect(gainNode);
+                    sparkleGain.connect(gainNode);
+                    joyGain.connect(gainNode);
+                    chordGain.connect(gainNode);
+                    
+                    // Set balanced volumes for super happy mix
+                    melodyGain.gain.setValueAtTime(0.08, audioContext.currentTime);   // Main melody prominent
+                    harmonyGain.gain.setValueAtTime(0.06, audioContext.currentTime);  // Supporting harmony
+                    bassGain.gain.setValueAtTime(0.04, audioContext.currentTime);    // Gentle bass
+                    sparkleGain.gain.setValueAtTime(0.05, audioContext.currentTime); // Bright sparkles
+                    joyGain.gain.setValueAtTime(0.02, audioContext.currentTime);     // Subtle joy layer
+                    chordGain.gain.setValueAtTime(0.03, audioContext.currentTime);   // Rhythm support
+                    
+                    // Master volume - slightly louder for more energy
+                    gainNode.gain.setValueAtTime(0.8, audioContext.currentTime);
+                    
+                    // Start all oscillators
+                    oscillator1.start();
+                    oscillator2.start();
+                    oscillator3.start();
+                    oscillator4.start();
+                    oscillator5.start();
+                    oscillator6.start();
+                    
+                    // Store all oscillators for cleanup
+                    musicOscillators = [oscillator1, oscillator2, oscillator3, oscillator4, oscillator5, oscillator6];
+                    
+                    playJoyfulPianoLoop();
+                    
+                    return { oscillator1, oscillator2, oscillator3, oscillator4, oscillator5, oscillator6, gainNode };
+                }
+                
+                backgroundMusic = createHappyPianoMelody;
+            } catch (error) {
+                console.log('Audio not supported in this browser');
+            }
+        }
+
+        function startBackgroundMusic() {
+            // Initialize audio if not done yet
+            if (!audioInitialized) {
+                initializeMusic();
+            }
+            
+            if (backgroundMusic && !isMusicPlaying && audioContext) {
+                // Resume audio context for mobile compatibility
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume().then(() => {
+                        isMusicPlaying = true;
+                        try {
+                            backgroundMusic();
+                        } catch (error) {
+                            console.log('Could not start background music:', error);
+                        }
+                    }).catch(error => {
+                        console.log('Could not resume audio context:', error);
+                    });
+                } else if (audioContext.state === 'running') {
+                    isMusicPlaying = true;
+                    try {
+                        backgroundMusic();
+                    } catch (error) {
+                        console.log('Could not start background music:', error);
+                    }
+                }
+            }
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            // Stop all oscillators properly
+            musicOscillators.forEach(osc => {
+                try { 
+                    osc.stop(); 
+                    osc.disconnect();
+                } catch(e) {}
+            });
+            musicOscillators = [];
+        }
+
+        function toggleMusic() {
+            const musicButton = document.getElementById('musicToggle');
+            
+            if (isMusicPlaying) {
+                stopBackgroundMusic();
+                musicButton.textContent = '🔇 Muzik: OFF';
+            } else {
+                startBackgroundMusic();
+                musicButton.textContent = '🎵 Muzik: ON';
+            }
+        }
+
+        // Cash Register Sound Effect
+        function playCashSound(amount) {
+            try {
+                // Use existing audio context or create new one
+                let cashAudioContext = audioContext;
+                if (!cashAudioContext) {
+                    cashAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                // Resume context if suspended (mobile requirement)
+                if (cashAudioContext.state === 'suspended') {
+                    cashAudioContext.resume();
+                }
+                
+                // Create cash register "ka-ching" sound
+                const oscillator1 = audioContext.createOscillator();
+                const oscillator2 = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                // Connect oscillators
+                oscillator1.connect(gainNode);
+                oscillator2.connect(gainNode);
+                gainNode.connect(cashAudioContext.destination);
+                
+                // Cash register sound frequencies
+                oscillator1.type = 'sine';
+                oscillator2.type = 'triangle';
+                
+                const currentTime = cashAudioContext.currentTime;
+                
+                // Create "ka-ching" effect with two tones
+                // First tone (ka)
+                oscillator1.frequency.setValueAtTime(800, currentTime);
+                oscillator2.frequency.setValueAtTime(1200, currentTime);
+                
+                // Second tone (ching) - higher pitch
+                oscillator1.frequency.setValueAtTime(1000, currentTime + 0.1);
+                oscillator2.frequency.setValueAtTime(1500, currentTime + 0.1);
+                
+                // Volume envelope for realistic cash sound
+                gainNode.gain.setValueAtTime(0, currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, currentTime + 0.05);
+                gainNode.gain.linearRampToValueAtTime(0.4, currentTime + 0.1);
+                gainNode.gain.linearRampToValueAtTime(0.2, currentTime + 0.2);
+                gainNode.gain.linearRampToValueAtTime(0, currentTime + 0.4);
+                
+                // Higher amounts get extra "ching" sounds
+                if (amount >= 20) {
+                    // Extra ching for big tips
+                    setTimeout(() => {
+                        const extraOsc = audioContext.createOscillator();
+                        const extraGain = audioContext.createGain();
+                        
+                        extraOsc.connect(extraGain);
+                        extraGain.connect(cashAudioContext.destination);
+                        
+                        extraOsc.type = 'sine';
+                        extraOsc.frequency.setValueAtTime(1200, cashAudioContext.currentTime);
+                        
+                        extraGain.gain.setValueAtTime(0, cashAudioContext.currentTime);
+                        extraGain.gain.linearRampToValueAtTime(0.2, cashAudioContext.currentTime + 0.05);
+                        extraGain.gain.linearRampToValueAtTime(0, cashAudioContext.currentTime + 0.15);
+                        
+                        extraOsc.start();
+                        extraOsc.stop(cashAudioContext.currentTime + 0.2);
+                    }, 200);
+                }
+                
+                oscillator1.start();
+                oscillator2.start();
+                oscillator1.stop(currentTime + 0.4);
+                oscillator2.stop(currentTime + 0.4);
+                
+            } catch (error) {
+                console.log('Could not play cash sound effect');
+            }
+        }
+
+        // Game data
+        const kvkvkWords = [
+            'badan', 'cawan', 'dahan', 'garam', 'hutan', 'jalan', 'kawan', 'laman', 'makan', 'nanas',
+            'papan', 'rakan', 'saman', 'taman', 'wajah', 'bahan', 'calar', 'dapur', 'gajah', 'harap',
+            'jahat', 'kapal', 'lapar', 'mahal', 'nakal', 'pasar', 'ramah', 'sabar', 'tawar', 'warna',
+            'bakar', 'cabar', 'dasar', 'galas', 'hakim', 'jarum', 'katak', 'layar', 'mawar', 'nazar',
+            'padam', 'rajah', 'sabun', 'takut', 'watak', 'betik', 'cicak', 'datuk', 'ganas', 'halal'
+        ];
+
+        const customerNames = ['Pak Ali', 'Cik Siti', 'Encik Ahmad', 'Puan Fatimah', 'Abang Razak', 'Kakak Aminah'];
+        const customerEmojis = ['👨', '👩', '🧔', '👵', '👦', '👧'];
+
+        // Game state
+        let gameState = {
+            playerName: '',
+            difficulty: 'senang',
+            score: 0,
+            level: 1,
+            customers: [null, null, null, null], // 4 tables
+            selectedCustomer: null,
+            totalCustomers: 0,
+            correctServes: 0,
+            gameTimer: null,
+            patienceTimers: [null, null, null, null],
+            timePerCustomer: 15,
+            kitchenOptions: [],
+            customerSpawnTimer: null
+        };
+
+        // Difficulty settings
+        const difficultySettings = {
+            senang: { time: 15, pointsPerCorrect: 10, patienceSpeed: 1 },
+            sederhana: { time: 10, pointsPerCorrect: 15, patienceSpeed: 1.5 },
+            susah: { time: 7, pointsPerCorrect: 20, patienceSpeed: 2 }
+        };
+
+        // Screen management
+        function showWelcomeScreen() {
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('difficultyScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            resetGame();
+        }
+
+        function showDifficultySelection() {
+            const playerName = document.getElementById('playerName').value.trim();
+            if (!playerName) {
+                alert('Sila masukkan nama chef terlebih dahulu!');
+                return;
+            }
+            
+            gameState.playerName = playerName;
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('difficultyScreen').classList.remove('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('gameOverScreen').classList.add('hidden');
+        }
+
+        function startGame(difficulty) {
+            gameState.difficulty = difficulty;
+            gameState.timePerCustomer = difficultySettings[difficulty].time;
+            
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('difficultyScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            
+            // Start background music when game begins
+            startBackgroundMusic();
+            
+            updateGameDisplay();
+            generateKitchenOptions();
+            startCustomerSpawning();
+            startGameTimer();
+        }
+
+        function resetGame() {
+            gameState.score = 0;
+            gameState.level = 1;
+            gameState.totalCustomers = 0;
+            gameState.correctServes = 0;
+            gameState.customers = [null, null, null, null];
+            gameState.selectedCustomer = null;
+            
+            // Clear all timers
+            if (gameState.gameTimer) {
+                clearInterval(gameState.gameTimer);
+                gameState.gameTimer = null;
+            }
+            if (gameState.customerSpawnTimer) {
+                clearInterval(gameState.customerSpawnTimer);
+                gameState.customerSpawnTimer = null;
+            }
+            gameState.patienceTimers.forEach(timer => {
+                if (timer) clearInterval(timer);
+            });
+            gameState.patienceTimers = [null, null, null, null];
+            
+            // Reset customer displays
+            for (let i = 1; i <= 4; i++) {
+                document.querySelector(`#customer${i} .customer-avatar`).textContent = '👤';
+                document.getElementById(`customer${i}`).classList.remove('border-4', 'border-blue-500', 'bg-blue-100');
+            }
+            
+            document.getElementById('selectedCustomerPanel').classList.add('hidden');
+        }
+
+        function restartGame() {
+            resetGame();
+            startGame(gameState.difficulty);
+        }
+
+        // Game logic
+        function updateGameDisplay() {
+            document.getElementById('gamePlayerName').textContent = gameState.playerName;
+            
+            const difficultyNames = {
+                senang: 'Santai',
+                sederhana: 'Sibuk', 
+                susah: 'Premium'
+            };
+            document.getElementById('gameDifficulty').textContent = difficultyNames[gameState.difficulty];
+            document.getElementById('gameScore').textContent = gameState.score;
+            document.getElementById('gameLevel').textContent = gameState.level;
+            document.getElementById('customersServed').textContent = gameState.correctServes;
+        }
+
+        function spawnCustomer() {
+            // Find empty table
+            const emptyTable = gameState.customers.findIndex(customer => customer === null);
+            if (emptyTable === -1) return; // All tables full
+            
+            // Create new customer
+            const customerIndex = Math.floor(Math.random() * customerNames.length);
+            const newCustomer = {
+                name: customerNames[customerIndex],
+                emoji: customerEmojis[customerIndex],
+                order: kvkvkWords[Math.floor(Math.random() * kvkvkWords.length)],
+                patience: 100,
+                tableIndex: emptyTable
+            };
+            
+            gameState.customers[emptyTable] = newCustomer;
+            gameState.totalCustomers++;
+            
+            // Update display
+            const tableNum = emptyTable + 1;
+            document.querySelector(`#customer${tableNum} .customer-avatar`).textContent = newCustomer.emoji;
+            
+            // Start patience timer
+            startPatienceTimer(emptyTable);
+            
+            // CRITICAL: Update kitchen options when new customer arrives
+            generateKitchenOptions();
+            
+            updateGameDisplay();
+        }
+
+        function selectCustomer(tableNum) {
+            const customerIndex = tableNum - 1;
+            const customer = gameState.customers[customerIndex];
+            
+            if (!customer) return; // No customer at this table
+            
+            // Clear previous selection
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`customer${i}`).classList.remove('border-4', 'border-blue-500', 'bg-blue-100');
+            }
+            
+            // Highlight selected customer
+            document.getElementById(`customer${tableNum}`).classList.add('border-4', 'border-blue-500', 'bg-blue-100');
+            gameState.selectedCustomer = customerIndex;
+            
+            // Show customer panel
+            document.getElementById('selectedCustomerPanel').classList.remove('hidden');
+            document.getElementById('selectedCustomerEmoji').textContent = customer.emoji;
+            document.getElementById('selectedCustomerName').textContent = customer.name;
+            document.getElementById('selectedCustomerOrder').textContent = customer.order;
+            
+            updateSelectedCustomerPatience();
+        }
+
+        function serveFood(kitchenSlot) {
+            if (gameState.selectedCustomer === null) {
+                showFloatingTip('Pilih pelanggan dulu! 👆');
+                return;
+            }
+            
+            const customer = gameState.customers[gameState.selectedCustomer];
+            if (!customer) return;
+            
+            const servedWord = document.getElementById(`kitchenItem${kitchenSlot}`).textContent.trim().toLowerCase();
+            const customerOrder = customer.order.trim().toLowerCase();
+            
+            console.log('🍽️ SERVING FOOD:');
+            console.log('Customer:', customer.name, 'wants:', customerOrder);
+            console.log('Served:', servedWord);
+            console.log('Match:', servedWord === customerOrder);
+            
+            const isCorrect = servedWord === customerOrder;
+            
+            if (isCorrect) {
+                // Correct serve
+                gameState.correctServes++;
+                
+                // Calculate tip based on patience
+                const basePoints = difficultySettings[gameState.difficulty].pointsPerCorrect;
+                const tipMultiplier = Math.max(1, customer.patience / 50);
+                const totalPoints = Math.round(basePoints * tipMultiplier);
+                
+                gameState.score += totalPoints;
+                
+                // Play cash register sound effect
+                playCashSound(totalPoints);
+                
+                showFloatingTip('✅ +RM' + totalPoints + ' BETUL!');
+                
+                // Happy customer animation
+                const tableNum = gameState.selectedCustomer + 1;
+                document.getElementById(`customer${tableNum}`).classList.add('customer-happy');
+                
+                // Remove customer after delay
+                setTimeout(() => {
+                    removeCustomer(gameState.selectedCustomer);
+                }, 1500);
+                
+            } else {
+                // Wrong serve - NO MORE ALERT! Use floating tip instead
+                showFloatingTip('❌ Salah! Mahu: ' + customer.order);
+                
+                // Reduce patience
+                customer.patience = Math.max(0, customer.patience - 20);
+                updateSelectedCustomerPatience();
+                
+                // Shake animation for wrong answer
+                const tableNum = gameState.selectedCustomer + 1;
+                const customerElement = document.getElementById(`customer${tableNum}`);
+                customerElement.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    customerElement.style.animation = '';
+                }, 500);
+            }
+            
+            // Generate new kitchen options
+            generateKitchenOptions();
+            updateGameDisplay();
+        }
+
+        function removeCustomer(customerIndex) {
+            if (gameState.patienceTimers[customerIndex]) {
+                clearInterval(gameState.patienceTimers[customerIndex]);
+                gameState.patienceTimers[customerIndex] = null;
+            }
+            
+            gameState.customers[customerIndex] = null;
+            
+            const tableNum = customerIndex + 1;
+            document.querySelector(`#customer${tableNum} .customer-avatar`).textContent = '👤';
+            document.getElementById(`customer${tableNum}`).classList.remove('border-4', 'border-blue-500', 'bg-blue-100', 'customer-happy', 'customer-angry');
+            
+            if (gameState.selectedCustomer === customerIndex) {
+                gameState.selectedCustomer = null;
+                document.getElementById('selectedCustomerPanel').classList.add('hidden');
+            }
+            
+            // CRITICAL: Update kitchen options when customer leaves
+            generateKitchenOptions();
+            
+            // Level up every 10 customers served correctly
+            if (gameState.correctServes % 10 === 0 && gameState.correctServes > 0) {
+                gameState.level++;
+            }
+        }
+
+        function startPatienceTimer(customerIndex) {
+            const patienceSpeed = difficultySettings[gameState.difficulty].patienceSpeed;
+            
+            gameState.patienceTimers[customerIndex] = setInterval(() => {
+                const customer = gameState.customers[customerIndex];
+                if (!customer) {
+                    clearInterval(gameState.patienceTimers[customerIndex]);
+                    gameState.patienceTimers[customerIndex] = null;
+                    return;
+                }
+                
+                customer.patience -= patienceSpeed;
+                
+                if (gameState.selectedCustomer === customerIndex) {
+                    updateSelectedCustomerPatience();
+                }
+                
+                if (customer.patience <= 0) {
+                    // Customer leaves angry
+                    const tableNum = customerIndex + 1;
+                    document.getElementById(`customer${tableNum}`).classList.add('customer-angry');
+                    
+                    setTimeout(() => {
+                        removeCustomer(customerIndex);
+                    }, 1000);
+                }
+            }, 200);
+        }
+
+        function updateSelectedCustomerPatience() {
+            if (gameState.selectedCustomer === null) return;
+            
+            const customer = gameState.customers[gameState.selectedCustomer];
+            if (!customer) return;
+            
+            document.getElementById('selectedPatienceBar').style.width = customer.patience + '%';
+            document.getElementById('selectedPatienceText').textContent = Math.round(customer.patience) + '%';
+            
+            // Update mood based on patience
+            let mood = '😊 Gembira';
+            if (customer.patience <= 70) mood = '😐 Biasa';
+            if (customer.patience <= 40) mood = '😟 Risau';
+            if (customer.patience <= 20) mood = '😠 Marah';
+            
+            document.getElementById('selectedCustomerMood').textContent = mood;
+        }
+
+        function startCustomerSpawning() {
+            // Spawn first customer immediately
+            spawnCustomer();
+            
+            // Set up regular spawning
+            const spawnInterval = gameState.difficulty === 'senang' ? 8000 : 
+                                 gameState.difficulty === 'sederhana' ? 6000 : 4000;
+            
+            gameState.customerSpawnTimer = setInterval(() => {
+                spawnCustomer();
+            }, spawnInterval);
+        }
+
+        function generateKitchenOptions() {
+            console.log('🔄 GENERATING NEW KITCHEN OPTIONS...');
+            
+            // Get all active customers and their orders
+            const activeCustomers = gameState.customers.filter(c => c !== null);
+            const customerOrders = activeCustomers.map(c => c.order);
+            const uniqueCustomerOrders = [...new Set(customerOrders)];
+            
+            console.log('👥 Active Customers:', activeCustomers.map(c => `${c.name} wants ${c.order}`));
+            console.log('📝 Unique Orders Required:', uniqueCustomerOrders);
+            
+            // If no customers, show random words
+            if (uniqueCustomerOrders.length === 0) {
+                const randomOptions = [];
+                for (let i = 0; i < 4; i++) {
+                    let randomWord;
+                    do {
+                        randomWord = kvkvkWords[Math.floor(Math.random() * kvkvkWords.length)];
+                    } while (randomOptions.includes(randomWord));
+                    randomOptions.push(randomWord);
+                }
+                
+                updateKitchenDisplay(randomOptions, []);
+                gameState.kitchenOptions = randomOptions;
+                console.log('🍳 No customers - showing random options:', randomOptions);
+                return;
+            }
+            
+            // Create kitchen options array - ALWAYS start with customer orders
+            const kitchenOptions = [...uniqueCustomerOrders];
+            
+            // Fill remaining slots with wrong words
+            const availableWrongWords = kvkvkWords.filter(word => !uniqueCustomerOrders.includes(word));
+            
+            while (kitchenOptions.length < 4 && availableWrongWords.length > 0) {
+                const randomIndex = Math.floor(Math.random() * availableWrongWords.length);
+                const wrongWord = availableWrongWords.splice(randomIndex, 1)[0];
+                kitchenOptions.push(wrongWord);
+            }
+            
+            // If still not enough options (shouldn't happen), fill with any remaining words
+            while (kitchenOptions.length < 4) {
+                let filler;
+                do {
+                    filler = kvkvkWords[Math.floor(Math.random() * kvkvkWords.length)];
+                } while (kitchenOptions.includes(filler));
+                kitchenOptions.push(filler);
+            }
+            
+            // Ensure we have exactly 4 options
+            const finalOptions = kitchenOptions.slice(0, 4);
+            
+            // Shuffle the positions so correct answers aren't always in same spots
+            for (let i = finalOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [finalOptions[i], finalOptions[j]] = [finalOptions[j], finalOptions[i]];
+            }
+            
+            // Update display and store options
+            updateKitchenDisplay(finalOptions, uniqueCustomerOrders);
+            gameState.kitchenOptions = finalOptions;
+            
+            // CRITICAL VERIFICATION
+            const verification = uniqueCustomerOrders.every(order => finalOptions.includes(order));
+            
+            if (verification) {
+                console.log('✅ SUCCESS: All customer orders are in kitchen!');
+                console.log('🍳 Kitchen Options:', finalOptions);
+                console.log('✅ Customer Orders Available:', uniqueCustomerOrders);
+            } else {
+                console.error('❌ CRITICAL ERROR: Missing customer orders!');
+                console.error('Missing:', uniqueCustomerOrders.filter(order => !finalOptions.includes(order)));
+                console.error('Kitchen has:', finalOptions);
+                console.error('Customers need:', uniqueCustomerOrders);
+                
+                // EMERGENCY FIX: Force customer orders into kitchen
+                const emergencyOptions = [...uniqueCustomerOrders];
+                while (emergencyOptions.length < 4) {
+                    let filler;
+                    do {
+                        filler = kvkvkWords[Math.floor(Math.random() * kvkvkWords.length)];
+                    } while (emergencyOptions.includes(filler));
+                    emergencyOptions.push(filler);
+                }
+                
+                updateKitchenDisplay(emergencyOptions, uniqueCustomerOrders);
+                gameState.kitchenOptions = emergencyOptions;
+                console.log('🚨 EMERGENCY FIX APPLIED:', emergencyOptions);
+            }
+        }
+        
+        function updateKitchenDisplay(options, correctOrders) {
+            for (let i = 0; i < 4; i++) {
+                const word = options[i] || 'kosong';
+                const kitchenElement = document.getElementById(`kitchenItem${i + 1}`);
+                kitchenElement.textContent = word;
+                
+                // Reset all styling - no clues for players
+                kitchenElement.style.background = 'transparent';
+                kitchenElement.style.boxShadow = 'none';
+                kitchenElement.style.border = 'none';
+                kitchenElement.style.color = '#2d3748';
+                kitchenElement.style.fontWeight = '800';
+            }
+        }
+
+        function showFloatingTip(tipText) {
+            const floatingTip = document.createElement('div');
+            floatingTip.className = 'floating-tip fixed text-4xl font-bold z-50';
+            floatingTip.textContent = tipText;
+            floatingTip.style.left = '50%';
+            floatingTip.style.top = '50%';
+            floatingTip.style.transform = 'translate(-50%, -50%)';
+            floatingTip.style.color = 'var(--neon-green)';
+            
+            document.getElementById('floatingTips').appendChild(floatingTip);
+            
+            setTimeout(() => {
+                floatingTip.remove();
+            }, 2500);
+        }
+
+        function endGame() {
+            // Clear all timers
+            if (gameState.customerSpawnTimer) {
+                clearInterval(gameState.customerSpawnTimer);
+                gameState.customerSpawnTimer = null;
+            }
+            gameState.patienceTimers.forEach(timer => {
+                if (timer) clearInterval(timer);
+            });
+            gameState.patienceTimers = [null, null, null, null];
+            
+            const accuracy = gameState.totalCustomers > 0 ? Math.round((gameState.correctServes / gameState.totalCustomers) * 100) : 0;
+            
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('gameOverScreen').classList.remove('hidden');
+            
+            document.getElementById('finalPlayerName').textContent = 'Chef ' + gameState.playerName;
+            document.getElementById('finalScore').textContent = 'RM ' + gameState.score;
+            document.getElementById('finalLevel').textContent = 'Tahap ' + gameState.level + ' Selesai';
+            document.getElementById('finalCustomers').textContent = gameState.correctServes + '/' + gameState.totalCustomers + ' Pelanggan Gembira';
+            document.getElementById('finalAccuracy').textContent = 'Ketepatan: ' + accuracy + '%';
+            
+            // Set emoji based on performance
+            const emoji = accuracy >= 80 ? '🏆' : accuracy >= 60 ? '🎉' : accuracy >= 40 ? '👍' : '💪';
+            document.getElementById('gameOverEmoji').textContent = emoji;
+        }
+        
+        // Auto end game after 2 minutes
+        function startGameTimer() {
+            gameState.gameTimer = setTimeout(() => {
+                endGame();
+            }, 120000); // 2 minutes
+        }
+
+        // Initialize game
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initializeMusic();
+            showWelcomeScreen();
+            
+            // Add touch support for mobile and tablet
+            if ('ontouchstart' in window) {
+                document.body.classList.add('touch-device');
+                
+                // Enable audio context on first touch for mobile
+                function enableAudioOnTouch() {
+                    // Initialize audio if not done
+                    if (!audioInitialized) {
+                        initializeMusic();
+                    }
+                    
+                    // Resume audio context
+                    if (audioContext && audioContext.state === 'suspended') {
+                        audioContext.resume().then(() => {
+                            console.log('Audio context resumed for mobile');
+                        }).catch(error => {
+                            console.log('Failed to resume audio context:', error);
+                        });
+                    }
+                }
+                
+                // Listen for multiple touch events to ensure audio works
+                document.addEventListener('touchstart', enableAudioOnTouch, { once: true });
+                document.addEventListener('touchend', enableAudioOnTouch, { once: true });
+                document.addEventListener('click', enableAudioOnTouch, { once: true });
+                
+                // Add mobile-specific touch event handlers for buttons
+                function addMobileTouchHandlers() {
+                    // Main start button
+                    const startButton = document.querySelector('button[onclick="showDifficultySelection()"]');
+                    if (startButton) {
+                        startButton.addEventListener('touchend', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            showDifficultySelection();
+                        });
+                    }
+                    
+                    // Music toggle button
+                    const musicButton = document.getElementById('musicToggle');
+                    if (musicButton) {
+                        musicButton.addEventListener('touchend', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            toggleMusic();
+                        });
+                    }
+                    
+                    // Difficulty selection cards
+                    document.querySelectorAll('.difficulty-card').forEach(card => {
+                        card.addEventListener('touchend', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            
+                            if (card.classList.contains('difficulty-easy')) {
+                                startGame('senang');
+                            } else if (card.classList.contains('difficulty-medium')) {
+                                startGame('sederhana');
+                            } else if (card.classList.contains('difficulty-hard')) {
+                                startGame('susah');
+                            }
+                        });
+                    });
+                    
+                    // Customer spots
+                    for (let i = 1; i <= 4; i++) {
+                        const customer = document.getElementById(`customer${i}`);
+                        if (customer) {
+                            customer.addEventListener('touchend', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                selectCustomer(i);
+                            });
+                        }
+                    }
+                    
+                    // Kitchen items
+                    for (let i = 1; i <= 4; i++) {
+                        const kitchenItem = document.getElementById(`kitchenItem${i}`);
+                        if (kitchenItem) {
+                            kitchenItem.addEventListener('touchend', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                serveFood(i);
+                            });
+                        }
+                    }
+                }
+                
+                // Apply touch handlers immediately and after DOM changes
+                addMobileTouchHandlers();
+                
+                // Re-apply handlers when screens change
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            setTimeout(addMobileTouchHandlers, 100);
+                        }
+                    });
+                });
+                
+                observer.observe(document.body, {
+                    attributes: true,
+                    subtree: true,
+                    attributeFilter: ['class']
+                });
+                
+                // Prevent zoom on double tap for game elements
+                document.addEventListener('touchend', function(e) {
+                    if (e.target.closest('.customer-spot') || 
+                        e.target.closest('.kitchen-word') || 
+                        e.target.closest('.premium-button') ||
+                        e.target.closest('.difficulty-card')) {
+                        e.preventDefault();
+                    }
+                });
+                
+                // Add haptic feedback for supported devices
+                function addHapticFeedback(element) {
+                    element.addEventListener('touchstart', function() {
+                        if (navigator.vibrate) {
+                            navigator.vibrate(50); // Short vibration
+                        }
+                    });
+                }
+                
+                // Apply haptic feedback to interactive elements
+                setTimeout(() => {
+                    document.querySelectorAll('.customer-spot, .kitchen-word, .premium-button, .difficulty-card').forEach(addHapticFeedback);
+                }, 1000);
+            }
+            
+            // Optimize for tablets and larger phones
+            if (window.innerWidth >= 768 && window.innerWidth <= 1024) {
+                document.body.classList.add('tablet-device');
+            }
+        });
+
+        // No need for resize handling with CSS-only background
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971f382fc4853c6e',t:'MTc1NTY2NDg5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
